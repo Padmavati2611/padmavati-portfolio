@@ -34,7 +34,7 @@ interface PortfolioContextType {
   setEditorActiveTab: (tab: string) => void;
 }
 
-const STORAGE_KEY = 'padmavati_portfolio_data_v1';
+const STORAGE_KEY = 'padmavati_portfolio_data_v2';
 const THEME_KEY = 'padmavati_portfolio_theme_v1';
 
 const PortfolioContext = createContext<PortfolioContextType | undefined>(undefined);
@@ -70,61 +70,23 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved);
-        const savedPersonal = parsed.personalInfo || {};
+        const parsed = JSON.parse(saved) as Partial<PortfolioData>;
 
-        // Auto-upgrade placeholder contact info to real contact details
-        const email =
-          !savedPersonal.email || savedPersonal.email === '[MY EMAIL]'
-            ? INITIAL_PORTFOLIO_DATA.personalInfo.email
-            : savedPersonal.email;
-        const phone =
-          !savedPersonal.phone || savedPersonal.phone === '[MY PHONE NUMBER]'
-            ? INITIAL_PORTFOLIO_DATA.personalInfo.phone
-            : savedPersonal.phone;
-        const linkedin =
-          !savedPersonal.linkedin ||
-          savedPersonal.linkedin === '[MY LINKEDIN URL]' ||
-          !savedPersonal.linkedin.includes('linkedin.com/in/')
-            ? INITIAL_PORTFOLIO_DATA.personalInfo.linkedin
-            : savedPersonal.linkedin;
+        // Guard: only accept saved skills that use the current 7-category shape.
+        const savedSkills = parsed.skills as
+          | Partial<PortfolioData['skills']>
+          | undefined;
+        const hasCurrentSkillShape =
+          !!savedSkills &&
+          Array.isArray(savedSkills.frontend) &&
+          Array.isArray(savedSkills.backend) &&
+          Array.isArray(savedSkills.fullStack);
 
-        // Auto-upgrade education if placeholder or missing complete history
-        const education =
-          !parsed.education ||
-          !parsed.education.history ||
-          parsed.education.history.length < 3 ||
-          parsed.education.collegeName.includes('[')
-            ? INITIAL_PORTFOLIO_DATA.education
-            : parsed.education;
-
-        // Keep only active core projects with verified live demo URLs
-        const projects = INITIAL_PORTFOLIO_DATA.projects.map((p) => {
-          if (p.id === 'proj_ai_commerce') {
-            return {
-              ...p,
-              liveDemoUrl: 'https://ai-commerce-agent-grg8zow28uupageuohaksp.streamlit.app/',
-              githubUrl: 'https://github.com/Padmavati2611/ai-commerce-agent',
-            };
-          }
-          if (p.id === 'proj_sunchill_agritech') {
-            return {
-              ...p,
-              liveDemoUrl: 'https://padmavati2611.github.io/agriculture-foodtech-rural-development/',
-              githubUrl: 'https://github.com/Padmavati2611/agriculture-foodtech-rural-development',
-            };
-          }
-          return p;
-        });
-
-        // Auto-upgrade experiences to current clean format (which internship only, no company name)
-        const experiences = INITIAL_PORTFOLIO_DATA.experiences;
-
-        // Remove Java and C/C++ from programming skills
-        const savedSkills = parsed.skills || INITIAL_PORTFOLIO_DATA.skills;
-        const programming = (savedSkills.programming || ['Python']).filter(
-          (s: string) =>
-            !['java', 'c/c++', 'c++', 'c'].includes(s.trim().toLowerCase())
+        // Always keep the five featured projects present and correctly linked,
+        // while preserving any projects the user added through the editor.
+        const featuredIds = new Set(INITIAL_PORTFOLIO_DATA.projects.map((p) => p.id));
+        const customProjects = (parsed.projects || []).filter(
+          (p) => !featuredIds.has(p.id)
         );
 
         return {
@@ -132,21 +94,22 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           ...parsed,
           personalInfo: {
             ...INITIAL_PORTFOLIO_DATA.personalInfo,
-            ...savedPersonal,
-            email,
-            phone,
-            linkedin,
+            ...(parsed.personalInfo || {}),
             // Profile photo is a fixed site asset — never overridden by stored data
             profileImage: PROFILE_IMAGE,
           },
-          education,
-          skills: {
-            ...savedSkills,
-            programming,
-          },
-          projects,
-          experiences,
-          certifications: [],
+          education: parsed.education || INITIAL_PORTFOLIO_DATA.education,
+          skills: hasCurrentSkillShape
+            ? { ...INITIAL_PORTFOLIO_DATA.skills, ...savedSkills }
+            : INITIAL_PORTFOLIO_DATA.skills,
+          projects: [...INITIAL_PORTFOLIO_DATA.projects, ...customProjects],
+          experiences: parsed.experiences?.length
+            ? parsed.experiences
+            : INITIAL_PORTFOLIO_DATA.experiences,
+          certifications:
+            parsed.certifications && parsed.certifications.length > 0
+              ? parsed.certifications
+              : INITIAL_PORTFOLIO_DATA.certifications,
         };
       }
     } catch (e) {

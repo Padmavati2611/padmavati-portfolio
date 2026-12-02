@@ -7,10 +7,12 @@ import { TechnicalSkills } from './components/TechnicalSkills';
 import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
 import { Education } from './components/Education';
+import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { EditorModal } from './components/EditorModal';
-import { Edit3, Sparkles } from 'lucide-react';
+import { BackgroundFX } from './components/BackgroundFX';
+import { Edit3 } from 'lucide-react';
 
 const MainContent: React.FC = () => {
   const { openEditor } = usePortfolio();
@@ -25,6 +27,7 @@ const MainContent: React.FC = () => {
         'projects',
         'experience',
         'education',
+        'certifications',
         'contact',
       ];
 
@@ -49,17 +52,21 @@ const MainContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] relative flex flex-col font-sans-dm transition-colors duration-200">
+      {/* Ambient animated background */}
+      <BackgroundFX />
+
       {/* Sticky Navigation */}
       <Navbar activeSection={activeSection} />
 
       {/* Main Sections */}
-      <main className="flex-1">
+      <main className="flex-1 relative z-[1]">
         <Hero />
         <AboutAndDetails />
         <Experience />
         <Education />
         <TechnicalSkills />
         <Projects />
+        <Certifications />
         <Contact />
       </main>
 

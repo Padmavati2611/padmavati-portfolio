@@ -1138,9 +1138,12 @@ export const EditorModal: React.FC = () => {
                     }
                     className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/10 text-white text-xs focus:outline-none focus:border-cyan-500"
                   >
-                    <option value="programming">Programming</option>
-                    <option value="aiMl">Artificial Intelligence & ML</option>
-                    <option value="webDev">Web Development</option>
+                    <option value="programming">Programming Languages</option>
+                    <option value="frontend">Frontend Development</option>
+                    <option value="backend">Backend Development</option>
+                    <option value="fullStack">Full Stack Development</option>
+                    <option value="aiMl">AI & Machine Learning</option>
+                    <option value="databases">Databases</option>
                     <option value="tools">Tools & Platforms</option>
                   </select>
                 </div>
@@ -1169,9 +1172,12 @@ export const EditorModal: React.FC = () => {
               {/* Skills display by category */}
               {(
                 [
-                  { key: 'programming', label: 'Programming' },
-                  { key: 'aiMl', label: 'Artificial Intelligence & Machine Learning' },
-                  { key: 'webDev', label: 'Web Development' },
+                  { key: 'programming', label: 'Programming Languages' },
+                  { key: 'frontend', label: 'Frontend Development' },
+                  { key: 'backend', label: 'Backend Development' },
+                  { key: 'fullStack', label: 'Full Stack Development' },
+                  { key: 'aiMl', label: 'AI & Machine Learning' },
+                  { key: 'databases', label: 'Databases' },
                   { key: 'tools', label: 'Tools & Platforms' },
                 ] as const
               ).map((cat) => (

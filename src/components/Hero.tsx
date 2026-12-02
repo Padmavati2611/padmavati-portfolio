@@ -4,9 +4,27 @@ import {
   CheckCircle,
   Copy,
   Check,
-  Mail,
+  Sparkles,
+  Code2,
+  BrainCircuit,
+  Rocket,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+
+const RIBBON = [
+  'Full Stack Development',
+  'Artificial Intelligence',
+  'Machine Learning',
+  'Python',
+  'React & Next.js',
+  'Node & Express',
+  'REST APIs',
+  'PostgreSQL',
+  'MongoDB',
+  'Tailwind CSS',
+  'Flask & FastAPI',
+  'Deployment',
+];
 
 export const Hero: React.FC = () => {
   const { data } = usePortfolio();
@@ -15,9 +33,7 @@ export const Hero: React.FC = () => {
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 4000);
+    setTimeout(() => setToastMessage(null), 4000);
   };
 
   const copyToClipboard = (text: string, label: string) => {
@@ -29,15 +45,15 @@ export const Hero: React.FC = () => {
 
   const scrollTo = (id: string) => {
     const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (element) element.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="flex items-center pt-24 pb-8 sm:pb-10 lg:pt-28 lg:pb-12">
+    <section
+      id="home"
+      className="relative flex items-center pt-24 pb-8 sm:pb-10 lg:pt-28 lg:pb-12"
+    >
       <div className="max-w-[1300px] mx-auto px-6 sm:px-10 lg:px-16 w-full">
-        {/* Toast alert */}
         {toastMessage && (
           <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-[var(--dark)] text-white px-4 py-3 rounded-xl shadow-2xl border border-[var(--accent)] animate-in fade-in slide-in-from-bottom duration-200">
             <CheckCircle className="w-4 h-4 text-[var(--accent)] shrink-0" />
@@ -46,96 +62,91 @@ export const Hero: React.FC = () => {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT: Hero Content */}
+          {/* LEFT */}
           <div className="lg:col-span-7 flex flex-col items-start order-2 lg:order-1">
-            {/* Pulsing Eyebrow badge matching abhishekbellikoppa model */}
-            <div className="inline-flex items-center gap-2 bg-[var(--accent-light)] border border-[#e8c49a] text-[var(--accent)] text-[0.75rem] font-semibold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full mb-6">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-ping" />
-              <span>Available for Internship Opportunities</span>
-            </div>
-
-            {/* Headline with Fraunces serif */}
-            <h1 className="font-serif-fraunces text-[clamp(2.9rem,5.6vw,4.8rem)] font-black leading-[1.02] tracking-[-0.03em] text-[var(--dark)] mb-3">
-              Padmavati
-              <span className="text-[var(--accent)] block text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold mt-1 tracking-normal">
-                AI/ML Engineering Student
-              </span>
+            <h1 className="font-serif-fraunces text-[clamp(2.9rem,5.6vw,4.8rem)] font-black leading-[1.02] tracking-[-0.03em] text-[var(--dark)] mb-4">
+              {data.personalInfo.name}
             </h1>
 
-            {/* Role subtitle */}
-            <div className="text-[0.95rem] font-medium text-[var(--muted)] tracking-[0.05em] uppercase mb-5">
-              Artificial Intelligence • Machine Learning • Computer Vision
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78rem] font-medium text-[var(--muted)] tracking-[0.08em] uppercase mb-5">
+              <span className="inline-flex items-center gap-1.5">
+                <Code2 className="w-3.5 h-3.5 text-[var(--accent)]" />
+                Full Stack Development
+              </span>
+              <span className="text-[var(--border)]">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <BrainCircuit className="w-3.5 h-3.5 text-[var(--accent)]" />
+                Artificial Intelligence &amp; ML
+              </span>
+              <span className="text-[var(--border)]">•</span>
+              <span>Python &amp; Web Apps</span>
             </div>
 
-            {/* Description quote */}
-            <p className="text-[1.05rem] text-[var(--muted)] leading-[1.8] max-w-[500px] mb-8 font-normal">
-              "{data.personalInfo.tagline}"
+            <p className="text-[1.02rem] text-[var(--muted)] leading-[1.8] max-w-[540px] mb-7 font-normal">
+              {data.personalInfo.tagline}
             </p>
 
-            {/* Primary Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-8">
-              {/* 1. View Projects */}
+            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-6">
               <button
                 onClick={() => scrollTo('#projects')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[var(--dark)] text-white hover:bg-[var(--brown)] text-[0.88rem] font-semibold tracking-[0.02em] transition-all shadow-md active:translate-y-0.5 cursor-pointer"
+                className="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--dark)] text-white hover:bg-[var(--brown)] text-[0.88rem] font-semibold tracking-[0.02em] transition-all shadow-md active:translate-y-0.5 cursor-pointer"
               >
                 <span>View Projects</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+            </div>
 
-              {/* 2. Contact Me */}
-              <button
-                onClick={() => scrollTo('#contact')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[var(--white)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] text-[0.88rem] font-semibold tracking-[0.02em] transition-all cursor-pointer shadow-xs"
-              >
-                <Mail className="w-4 h-4 text-[var(--accent)]" />
-                <span>Contact Me</span>
-              </button>
+            {/* Prominent call-to-action */}
+            <div className="glass w-full max-w-[560px] rounded-xl p-4 flex items-start gap-3">
+              <span className="w-9 h-9 rounded-lg bg-[var(--accent-light)] border border-[#e8c49a] flex items-center justify-center text-[var(--accent)] shrink-0">
+                <Rocket className="w-4 h-4" />
+              </span>
+              <p className="text-[0.8rem] leading-relaxed text-[var(--text)]">
+                <span className="font-semibold">Open to Internship Opportunities,
+                Full Stack Development Roles, and AI/ML Projects.</span>
+                <span className="text-[var(--muted)]"> Let&apos;s build something
+                intelligent, scalable, and useful.</span>
+              </p>
             </div>
           </div>
 
-          {/* RIGHT: Photo Card from abhishekbellikoppa.netlify.app model */}
+          {/* RIGHT: Photo card */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
-            <div className="photo-card">
-              {/* Main Photo Wrap */}
+            <div className="photo-card float-slow">
               <div className="photo-wrap">
                 {data.personalInfo.profileImage ? (
-                  /* Fixed site photograph, rendered exactly as provided */
                   <div className="relative">
                     <img
                       src={data.personalInfo.profileImage}
-                      alt="Padmavati — AI/ML Engineering Student"
+                      alt="Padmavati B — Full Stack Developer and AI/ML Enthusiast"
                       className="photo-img"
                     />
                   </div>
                 ) : (
-                  /* Fallback if the bundled photograph is unavailable */
                   <div className="w-full aspect-[4/4.5] flex flex-col items-center justify-center bg-[var(--surface)] p-6 text-center text-[var(--muted)]">
                     <div className="w-20 h-20 rounded-full bg-[var(--border)] flex items-center justify-center font-serif-fraunces text-3xl font-black text-[var(--brown)] mb-3 shadow-inner">
                       P
                     </div>
                     <div className="font-serif-fraunces text-base font-bold text-[var(--dark)] mb-1">
-                      Padmavati
+                      {data.personalInfo.name}
                     </div>
                     <p className="text-xs text-[var(--muted)] max-w-[200px]">
-                      AI/ML Engineering Student
+                      Full Stack Developer | AI/ML Enthusiast
                     </p>
                   </div>
                 )}
 
-                {/* Photo Info Banner */}
                 <div className="photo-info">
                   <div>
-                    <div className="photo-info-name">Padmavati</div>
-                    <div className="photo-info-role">AI/ML Engineering Student</div>
+                    <div className="photo-info-name">{data.personalInfo.name}</div>
+                    <div className="photo-info-role">
+                      Full Stack Developer | AI/ML Enthusiast
+                    </div>
                   </div>
-                  <div className="available-badge">Available for Internships</div>
                 </div>
               </div>
 
-              {/* Contact chips matching abhishekbellikoppa.netlify.app model */}
               <div className="contact-chips">
-                {/* Email Chip with Copy Button */}
                 <div className="chip flex items-center justify-between gap-1 group">
                   <button
                     onClick={() => copyToClipboard(data.personalInfo.email, 'Email')}
@@ -160,7 +171,6 @@ export const Hero: React.FC = () => {
                   </button>
                 </div>
 
-                {/* LinkedIn */}
                 <a
                   href={data.personalInfo.linkedin}
                   target="_blank"
@@ -172,7 +182,6 @@ export const Hero: React.FC = () => {
                   <span>LinkedIn</span>
                 </a>
 
-                {/* GitHub */}
                 <a
                   href={data.personalInfo.github}
                   target="_blank"
@@ -184,7 +193,6 @@ export const Hero: React.FC = () => {
                   <span>GitHub</span>
                 </a>
 
-                {/* Phone Chip with Copy Button */}
                 <div className="chip flex items-center justify-between gap-1 group">
                   <button
                     onClick={() => copyToClipboard(data.personalInfo.phone, 'Phone number')}
@@ -210,6 +218,18 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Tech ribbon */}
+        <div className="mt-14 relative overflow-hidden border-y border-[var(--border)] py-4">
+          <div className="marquee text-[0.72rem] font-mono uppercase tracking-[0.18em] text-[var(--muted)]">
+            {[...RIBBON, ...RIBBON].map((item, i) => (
+              <span key={i} className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                <Sparkles className="w-3 h-3 text-[var(--accent)]" />
+                {item}
+              </span>
+            ))}
           </div>
         </div>
       </div>

@@ -1,122 +1,179 @@
 import React from 'react';
-import { Edit2, Sparkles } from 'lucide-react';
+import {
+  Code2,
+  Layout,
+  Server,
+  Layers,
+  BrainCircuit,
+  Database,
+  Wrench,
+  Edit2,
+  Sparkles,
+} from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { PortfolioData } from '../types';
+import { Reveal } from './Reveal';
+
+type SkillKey = keyof PortfolioData['skills'];
+
+interface CategoryMeta {
+  key: SkillKey;
+  title: string;
+  subtitle: string;
+  icon: React.ElementType;
+  accent: string;
+  core?: boolean;
+}
+
+const CATEGORIES: CategoryMeta[] = [
+  {
+    key: 'fullStack',
+    title: 'Full Stack Development',
+    subtitle: 'Building complete, production-minded applications',
+    icon: Layers,
+    accent: '#8b5cf6',
+    core: true,
+  },
+  {
+    key: 'aiMl',
+    title: 'AI & Machine Learning',
+    subtitle: 'Applied intelligence and data-driven models',
+    icon: BrainCircuit,
+    accent: '#38bdf8',
+  },
+  {
+    key: 'frontend',
+    title: 'Frontend Development',
+    subtitle: 'Responsive, accessible interfaces',
+    icon: Layout,
+    accent: '#d9914f',
+  },
+  {
+    key: 'backend',
+    title: 'Backend Development',
+    subtitle: 'APIs, services, and server logic',
+    icon: Server,
+    accent: '#10b981',
+  },
+  {
+    key: 'programming',
+    title: 'Programming Languages',
+    subtitle: 'Core languages I build with',
+    icon: Code2,
+    accent: '#f43f5e',
+  },
+  {
+    key: 'databases',
+    title: 'Databases',
+    subtitle: 'Structured and document data stores',
+    icon: Database,
+    accent: '#eab308',
+  },
+  {
+    key: 'tools',
+    title: 'Tools & Platforms',
+    subtitle: 'Day-to-day development and deployment',
+    icon: Wrench,
+    accent: '#94a3b8',
+  },
+];
 
 export const TechnicalSkills: React.FC = () => {
   const { data, openEditor } = usePortfolio();
-
-  // Tools & Technologies array matching abhishekbellikoppa.netlify.app model
-  const tools = [
-    { emoji: '🐍', name: 'Python', cat: 'Core Programming & ML' },
-    { emoji: '🧠', name: 'Artificial Intelligence', cat: 'Foundations & Agents' },
-    { emoji: '📊', name: 'Machine Learning', cat: 'Predictive Modeling' },
-    { emoji: '👁️', name: 'Computer Vision', cat: 'Image Processing & CNNs' },
-    { emoji: '📈', name: 'Data Analysis', cat: 'Data Science & Insights' },
-    { emoji: '⚙️', name: 'C/C++', cat: 'Data Structures & Systems' },
-    { emoji: '👑', name: 'Streamlit', cat: 'AI Web Apps & Dashboards' },
-    { emoji: '⚛️', name: 'React', cat: 'Frontend Engineering' },
-    { emoji: '🟢', name: 'Node.js', cat: 'Backend & APIs' },
-    { emoji: '🌐', name: 'JavaScript / HTML / CSS', cat: 'Web Technologies' },
-    { emoji: '💻', name: 'Git & GitHub', cat: 'Version Control' },
-    { emoji: '⚡', name: 'Google Colab', cat: 'Cloud GPU Computing' },
-    { emoji: '🛠️', name: 'VS Code', cat: 'Development IDE' },
-    { emoji: '🤖', name: 'AI Development Tools', cat: 'ML Workflows & SDKs' },
-  ];
 
   return (
     <>
       <hr className="model-divider" />
       <section className="section-wrapper" id="skills">
-        {/* Eyebrow & Title from abhishekbellikoppa model */}
-        <div className="section-eyebrow">Arsenal</div>
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-10 gap-4">
-          <h2 className="section-title !mb-0">Tools &amp; Technology</h2>
+        <div className="section-eyebrow">Toolkit</div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <h2 className="section-title !mb-2">Skills &amp; Technologies</h2>
+            <p className="text-sm text-[var(--muted)] max-w-xl leading-relaxed">
+              A growing toolkit spanning full-stack engineering, backend services,
+              and applied AI/ML — presented as areas of hands-on practice.
+            </p>
+          </div>
 
           <button
             onClick={() => openEditor('skills')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--white)] hover:bg-[var(--accent-light)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-semibold transition-all self-start sm:self-auto cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--white)] hover:bg-[var(--accent-light)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-semibold transition-all self-start sm:self-auto cursor-pointer shadow-sm"
           >
             <Edit2 className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>Manage Skills</span>
           </button>
         </div>
 
-        {/* Tools Grid exactly matching tool-card from abhishekbellikoppa.netlify.app */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
-          {tools.map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-[var(--white)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] hover:bg-[var(--accent-light)] hover:-translate-y-0.5 transition-all duration-200 cursor-default shadow-xs"
-            >
-              <div className="text-2xl mb-2.5">{item.emoji}</div>
-              <div className="font-semibold text-[0.95rem] text-[var(--dark)] mb-0.5 leading-snug">
-                {item.name}
-              </div>
-              <div className="text-[0.72rem] text-[var(--muted)] font-medium uppercase tracking-[0.08em]">
-                {item.cat}
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {CATEGORIES.map((cat, i) => {
+            const Icon = cat.icon;
+            const skills = data.skills[cat.key] || [];
+            return (
+              <Reveal key={cat.key} delay={(i % 3) * 80}>
+                <div
+                  className="skill-category-card p-5 h-full"
+                  style={
+                    cat.core
+                      ? {
+                          borderColor: `${cat.accent}66`,
+                          background: `linear-gradient(150deg, ${cat.accent}10, transparent 60%), var(--glass-bg)`,
+                        }
+                      : undefined
+                  }
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="w-10 h-10 rounded-xl flex items-center justify-center border"
+                        style={{
+                          color: cat.accent,
+                          background: `${cat.accent}16`,
+                          borderColor: `${cat.accent}44`,
+                        }}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-semibold text-[0.95rem] text-[var(--dark)] leading-tight">
+                          {cat.title}
+                        </h3>
+                        <p className="text-[11px] text-[var(--muted)] mt-0.5">
+                          {cat.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                    {cat.core && (
+                      <span
+                        className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full"
+                        style={{ color: cat.accent, background: `${cat.accent}18` }}
+                      >
+                        <Sparkles className="w-2.5 h-2.5" />
+                        Core
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {skills.map((skill) => (
+                      <span key={skill} className="skill-pill">
+                        {skill}
+                      </span>
+                    ))}
+                    {skills.length === 0 && (
+                      <span className="text-xs text-[var(--muted)] italic">
+                        Add skills via Manage Skills.
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
 
-        {/* Categorized Skills Breakdown as requested in prompt */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[var(--white)] border border-[var(--border)] rounded-2xl p-6 sm:p-8">
-          {/* Programming */}
-          <div>
-            <div className="text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)] mb-3">
-              Programming
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {data.skills.programming.map((p, i) => (
-                <span key={i} className="tag font-mono text-xs">
-                  {p}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* AI & ML */}
-          <div>
-            <div className="text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)] mb-3">
-              Artificial Intelligence & Machine Learning
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {data.skills.aiMl.map((m, i) => (
-                <span key={i} className="tag text-xs">
-                  {m}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Web Development */}
-          <div>
-            <div className="text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)] mb-3">
-              Web Development
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {data.skills.webDev.map((w, i) => (
-                <span key={i} className="tag font-mono text-xs">
-                  {w}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Tools & Platforms */}
-          <div>
-            <div className="text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)] mb-3">
-              Tools & Platforms
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {data.skills.tools.map((t, i) => (
-                <span key={i} className="tag font-mono text-xs">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+        <p className="mt-6 text-[11px] text-[var(--muted)] text-center font-mono tracking-wide">
+          Technologies I actively build and learn with — no proficiency ratings attached.
+        </p>
       </section>
     </>
   );

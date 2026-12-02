@@ -1,8 +1,13 @@
+export type ProjectAccent = 'amber' | 'violet' | 'emerald' | 'sky' | 'rose';
+
 export interface ProjectItem {
   id: string;
   title: string;
   shortDescription: string;
   problemSolved?: string;
+  category?: string;
+  accent?: ProjectAccent;
+  icon?: string;
   technologies: string[];
   githubUrl?: string;
   liveDemoUrl?: string;
@@ -70,8 +75,11 @@ export interface PortfolioData {
   education: EducationData;
   skills: {
     programming: string[];
+    frontend: string[];
+    backend: string[];
+    fullStack: string[];
     aiMl: string[];
-    webDev: string[];
+    databases: string[];
     tools: string[];
   };
   projects: ProjectItem[];
